@@ -1,0 +1,34 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Whitaker;Sam;;;
+FN:Sam Whitaker
+BDAY:1991-05-02
+ADR:;;Museumstrasse 5;Vienna;;1070;Austria
+EMAIL:sam.whitaker@example.com
+TEL:+43 660 111 2233
+ORG:Bright Owl Design
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Marchetti;Lena;;;
+FN:Lena Marchetti
+BDAY:1994-03-14
+ADR:;;Via Nazionale 12;Rome;;00184;Italy
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Kovan;Mira;;;
+FN:Mira Kovan
+BDAY:1961-07-18
+ADR:;;Grillparzergasse 4;Graz;;8010;Austria
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Reyes;Johan;;;
+FN:Johan Reyes
+BDAY:1987-10-05
+ADR;TYPE=HOME:;;Kirchgasse 9;Salzburg;;5020;Austria
+EMAIL;TYPE=INTERNET:johan.reyes@example.com
+TEL;TYPE=CELL:+43 660 444 5566
+ORG:Meridian Labs
+END:VCARD

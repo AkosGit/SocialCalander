@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Travel Plans",
+    "description": "Upcoming trips and travel logistics",
+    "sensitive": false,
+    "inputs": [
+      { "label": "Upcoming trip", "type": "text" },
+      { "label": "Travel dates", "type": "date" },
+      { "label": "Annual trip", "type": "rdate" }
+    ]
+  },
+  {
+    "title": "Emergency Contacts",
+    "description": "Who to call and in what order",
+    "sensitive": true,
+    "inputs": [
+      { "label": "Contacts", "type": "fields" },
+      { "label": "Priority", "type": "number" }
+    ]
+  },
+  {
+    "title": "Favorite Spots",
+    "description": "Places they like to go",
+    "sensitive": false,
+    "inputs": [
+      { "label": "Spot type", "type": "choice", "options": ["Cafe", "Park", "Restaurant"] },
+      { "label": "Rating", "type": "rating" },
+      { "label": "Map link", "type": "link" }
+    ]
+  }
+]

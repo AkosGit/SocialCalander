@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap');
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html, body { margin: 0; padding: 0; background: #262932; }
+* { box-sizing: border-box; }
+a { color: #8F9CFF; text-decoration: none; } a:hover { color: #AEB9FF; }
+input, textarea, button { outline: none; }
+::placeholder { color: #6A7288; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #31353f; border-radius: 6px; border: 3px solid #262932; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#23262c;}
+  #map{height:100%;}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.88) contrast(.86) saturate(.35);}
+  .leaflet-container{background:#23262c;font-family:'Outfit',system-ui,sans-serif;}
+  .sc-pin{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#E3E7F7;font-size:13px;letter-spacing:.02em;box-shadow:0 3px 9px rgba(0,0,0,.55);border:2px solid rgba(38,41,50,.9);}
+  .sc-pin.overdue{outline:2px solid rgba(232,167,107,.85);outline-offset:2px;}
+  .sc-pin.focus{outline:2px solid #8F9CFF;outline-offset:2px;box-shadow:0 0 16px rgba(143,156,255,.6);}
+  .sc-place{display:flex;align-items:center;justify-content:center;border-radius:12px 12px 12px 3px;color:#0F1518;background:linear-gradient(145deg,#7FD3CD,#5FB8B2);box-shadow:0 3px 9px rgba(0,0,0,.55);border:2px solid rgba(38,41,50,.9);transform:rotate(-45deg);}
+  .sc-place svg{transform:rotate(45deg);}
+  .leaflet-popup-content-wrapper{background:#262932;color:#C9CEDE;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.6);}
+  .leaflet-popup-tip{background:#262932;}
+  .leaflet-popup-content{margin:14px 16px;font-family:'Outfit',system-ui,sans-serif;}
+  .sc-pop b{display:block;font-size:13.5px;color:#E8EAF2;margin-bottom:2px;}
+  .sc-pop span{display:block;font-size:12px;color:#7C8399;margin-bottom:8px;}
+  .sc-pop button{border:none;cursor:pointer;padding:7px 13px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:600;color:#EEF0FF;background:linear-gradient(145deg,#5a68d8,#7C8CF8);}
+  .leaflet-container a.leaflet-popup-close-button{color:#7C8399;}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  var map = L.map('map', { zoomControl: true, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
+  var layer = L.layerGroup().addTo(map);
+  function render() {
+    layer.clearLayers();
+    var data;
+    try { data = JSON.parse(decodeURIComponent(location.hash.slice(1) || '%7B%7D')); } catch (e) { data = {}; }
+    var people = (data && data.people) || [];
+    var places = (data && data.places) || [];
+    var bounds = [];
+    people.forEach(function (p) {
+      if (p.lat == null || p.lng == null) return;
+      var focus = data.focus && data.focus === p.id;
+      var size = focus ? 46 : 40;
+      var html = '<div class="sc-pin' + (focus ? ' focus' : (p.overdue ? ' overdue' : '')) + '" style="width:' + size + 'px;height:' + size + 'px;background:linear-gradient(145deg,hsl(' + p.hue + ',30%,40%),hsl(' + p.hue + ',34%,26%));">' + p.initials + '</div>';
+      var icon = L.divIcon({ html: html, className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+      var m = L.marker([p.lat, p.lng], { icon: icon }).addTo(layer);
+      m.bindPopup('<div class="sc-pop"><b>' + p.name + '</b><span>' + p.city + ' · last contact ' + p.last + '</span><button onclick="parent.postMessage({type:\'sc-open-person\',id:\'' + p.id + '\'},\'*\')">Open profile</button></div>');
+      if (focus) setTimeout(function () { m.openPopup(); }, 250);
+      bounds.push([p.lat, p.lng]);
+    });
+    places.forEach(function (pl) {
+      if (pl.lat == null || pl.lng == null) return;
+      var s = 34;
+      var html = '<div class="sc-place" style="width:' + s + 'px;height:' + s + 'px;"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 18s6-5.3 6-10A6 6 0 0 0 4 8c0 4.7 6 10 6 10Z"></path><circle cx="10" cy="8" r="2"></circle></svg></div>';
+      var icon = L.divIcon({ html: html, className: '', iconSize: [s, s], iconAnchor: [s / 2, s] });
+      var m = L.marker([pl.lat, pl.lng], { icon: icon }).addTo(layer);
+      m.bindPopup('<div class="sc-pop"><b>' + (pl.place || pl.label) + '</b><span>' + pl.label + (pl.who ? ' · ' + pl.who : '') + '</span></div>');
+      bounds.push([pl.lat, pl.lng]);
+    });
+    if (bounds.length > 1) map.fitBounds(bounds, { padding: [70, 70] });
+    else if (bounds.length === 1) map.setView(bounds[0], 11);
+    else map.setView([49, 10], 4);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>
